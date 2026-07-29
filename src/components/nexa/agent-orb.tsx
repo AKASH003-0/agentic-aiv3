@@ -36,17 +36,18 @@ export function AgentOrb({ size = 104 }: { size?: number }) {
         />
         {/* rotating facet sweep */}
         <div
-          className="orb-spin absolute inset-0 overflow-hidden rounded-full"
+          className="orb-spin absolute inset-0 overflow-hidden rounded-full opacity-45 blur-[6px]"
           style={{ mixBlendMode: "screen" }}
         >
           <div
             className="absolute inset-0 rounded-full"
             style={{
               background:
-                "conic-gradient(from 0deg, transparent 0deg, oklch(0.85 0.06 279 / 55%) 28deg, transparent 74deg, oklch(0.7 0.15 279 / 40%) 150deg, transparent 200deg, oklch(0.95 0.02 285 / 45%) 300deg, transparent 340deg)",
+                "conic-gradient(from 0deg, transparent 0deg, oklch(0.85 0.06 279 / 32%) 40deg, transparent 110deg, oklch(0.7 0.15 279 / 26%) 190deg, transparent 250deg, oklch(0.95 0.02 285 / 30%) 320deg, transparent 360deg)",
             }}
           />
         </div>
+
         {/* specular highlight */}
         <div
           className="pointer-events-none absolute rounded-full blur-[2px]"
