@@ -3,22 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DefaultChatTransport } from "ai";
 import {
   ArrowUp,
-  Bookmark,
   Calendar,
-  ChevronDown,
-  Copy,
   Globe,
-  Grid2x2,
   HardDrive,
-  Hexagon,
-  Info,
   Mail,
   Menu,
-  Mic,
-  Plus,
   Sparkles,
-  Table2,
-  Target,
   Trash2,
   X,
 } from "lucide-react";
