@@ -3,22 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DefaultChatTransport } from "ai";
 import {
   ArrowUp,
-  Bookmark,
   Calendar,
-  ChevronDown,
-  Copy,
   Globe,
-  Grid2x2,
   HardDrive,
-  Hexagon,
-  Info,
   Mail,
   Menu,
-  Mic,
-  Plus,
   Sparkles,
-  Table2,
-  Target,
   Trash2,
   X,
 } from "lucide-react";
@@ -54,18 +44,65 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
 });
 
-const NAV = [
-  { label: "Strategy", icon: Grid2x2 },
-  { label: "Intelligence", icon: Sparkles },
-  { label: "Agent", icon: Hexagon },
-  { label: "Stake In", icon: Table2 },
-];
+type Workspace = {
+  label: string;
+  icon: typeof Mail;
+  tone: string;
+  prompts: string[];
+};
 
-const CHIPS = [
-  { label: "Summarize my unread emails", icon: Mail, tone: "text-amber-300" },
-  { label: "What's on my calendar today?", icon: Calendar, tone: "text-sky-300" },
-  { label: "Find my latest doc in Drive", icon: HardDrive, tone: "text-emerald-300" },
-  { label: "Latest AI news right now", icon: Globe, tone: "text-indigo-300" },
+const WORKSPACES: Workspace[] = [
+  {
+    label: "Intelligence",
+    icon: Sparkles,
+    tone: "text-indigo-300",
+    prompts: [
+      "Summarize my unread emails",
+      "What's on my calendar today?",
+      "Find my latest doc in Drive",
+      "Latest AI news right now",
+    ],
+  },
+  {
+    label: "Mail",
+    icon: Mail,
+    tone: "text-amber-300",
+    prompts: [
+      "Summarize my unread emails",
+      "Anything urgent in my inbox?",
+      "Draft a reply to my latest email",
+    ],
+  },
+  {
+    label: "Calendar",
+    icon: Calendar,
+    tone: "text-sky-300",
+    prompts: [
+      "What's on my calendar today?",
+      "Find a free hour tomorrow",
+      "What does my week look like?",
+    ],
+  },
+  {
+    label: "Drive",
+    icon: HardDrive,
+    tone: "text-emerald-300",
+    prompts: [
+      "Find my latest doc in Drive",
+      "Search Drive for meeting notes",
+      "Summarize my most recent document",
+    ],
+  },
+  {
+    label: "Web",
+    icon: Globe,
+    tone: "text-fuchsia-300",
+    prompts: [
+      "Latest AI news right now",
+      "What happened in tech today?",
+      "Search the web for current market news",
+    ],
+  },
 ];
 
 function Dashboard() {
@@ -79,6 +116,7 @@ function Dashboard() {
   const { messages, sendMessage, status, setMessages } = useChat({ transport });
 
   const busy = status === "submitted" || status === "streaming";
+  const workspace = WORKSPACES.find((w) => w.label === active) ?? WORKSPACES[0];
 
   useEffect(() => {
     if (!busy) textareaRef.current?.focus();
@@ -146,29 +184,21 @@ function Dashboard() {
             >
               <Menu className="size-4" />
             </button>
-            <button className="diamond-panel flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground/90 transition hover:brightness-125">
+            <div className="diamond-panel flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-foreground/90">
               <Sparkles className="size-3.5 text-indigo-300" />
-              <span className="font-medium tracking-tight">NeuralBot 4.0</span>
-              <ChevronDown className="size-3.5 text-muted-foreground" />
-            </button>
+              <span className="font-medium tracking-tight">Nexa Agent</span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              className="diamond-panel grid size-9 place-items-center rounded-full text-muted-foreground transition hover:text-foreground"
-              aria-label="Network"
-            >
-              <Globe className="size-4" />
-            </button>
-            <div className="diamond-panel flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-foreground/80">
-              <span className="size-4 rounded-full bg-gradient-to-br from-indigo-400 to-fuchsia-500" />
-              <span className="hidden sm:inline">29sAdp…DaKt</span>
-              <span className="sm:hidden">Wallet</span>
+            <div className="hidden items-center gap-1.5 rounded-full border border-white/8 px-3 py-1.5 text-[11px] text-muted-foreground sm:flex">
+              <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_oklch(0.8_0.17_155)]" />
+              Gmail · Calendar · Drive · Web
             </div>
             {hasChat && (
               <button
                 onClick={() => setMessages([])}
-                className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-white/5 hover:text-foreground sm:flex"
+                className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-white/5 hover:text-foreground"
               >
                 <Trash2 className="size-3.5" /> Clear
               </button>
@@ -176,26 +206,12 @@ function Dashboard() {
           </div>
         </header>
 
-        {/* Right icon rail */}
-        <div className="absolute right-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-2 lg:flex">
-          {[Bookmark, Copy, Info].map((Icon, i) => (
-            <button
-              key={i}
-              className="diamond-panel grid size-9 place-items-center rounded-full text-muted-foreground transition hover:text-foreground"
-            >
-              <Icon className="size-4" />
-            </button>
-          ))}
-        </div>
-
         {/* Body */}
         {hasChat ? (
           <div ref={scrollRef} className="no-scrollbar flex-1 overflow-y-auto px-4 py-6">
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
               {messages.map((m) => {
-                const text = m.parts
-                  .map((p) => (p.type === "text" ? p.text : ""))
-                  .join("");
+                const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
                 return (
                   <div
                     key={m.id}
@@ -261,45 +277,33 @@ function Dashboard() {
 
             <div className="mt-3 flex items-center justify-between gap-3">
               <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-                <button className="grid size-7 shrink-0 place-items-center rounded-full border border-white/10 text-muted-foreground transition hover:border-white/25 hover:text-foreground">
-                  <Plus className="size-3.5" />
-                </button>
-                {CHIPS.map((chip) => (
+                {workspace.prompts.map((prompt) => (
                   <button
-                    key={chip.label}
-                    onClick={() => submit(chip.label)}
-                    className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs text-muted-foreground transition hover:border-white/25 hover:text-foreground"
+                    key={prompt}
+                    onClick={() => submit(prompt)}
+                    disabled={busy}
+                    className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs text-muted-foreground transition hover:border-white/25 hover:text-foreground disabled:opacity-40"
                   >
-                    <chip.icon className={cn("size-3.5", chip.tone)} />
-                    <span className="hidden sm:inline">{chip.label}</span>
+                    <workspace.icon className={cn("size-3.5", workspace.tone)} />
+                    <span className="hidden sm:inline">{prompt}</span>
                   </button>
                 ))}
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  className="grid size-7 place-items-center rounded-full text-muted-foreground transition hover:text-foreground"
-                  aria-label="Voice input"
-                >
-                  <Mic className="size-4" />
-                </button>
-                <button
-                  onClick={() => submit(input)}
-                  disabled={!input.trim() || busy}
-                  aria-label="Send"
-                  className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-105 hover:brightness-110 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
-                >
-                  <ArrowUp className="size-4" />
-                </button>
-              </div>
+              <button
+                onClick={() => submit(input)}
+                disabled={!input.trim() || busy}
+                aria-label="Send"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-105 hover:brightness-110 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+              >
+                <ArrowUp className="size-4" />
+              </button>
             </div>
           </div>
 
           <div className="mx-auto mt-3 flex w-full max-w-[680px] items-center justify-between px-1 text-[11px] text-muted-foreground/50">
             <span>© 2026 Nexa. All rights reserved.</span>
-            <a href="#" className="transition hover:text-foreground/70 hover:underline">
-              Contact us
-            </a>
+            <span>Live tools · no hallucinations</span>
           </div>
         </div>
       </main>
@@ -332,30 +336,32 @@ function Sidebar({
           </span>
           <span className="text-base font-semibold tracking-tight">Nexa</span>
         </div>
-        {onClose ? (
-          <button onClick={onClose} className="text-muted-foreground hover:text-foreground">
+        {onClose && (
+          <button
+            onClick={onClose}
+            aria-label="Close menu"
+            className="text-muted-foreground hover:text-foreground"
+          >
             <X className="size-4" />
           </button>
-        ) : (
-          <Grid2x2 className="size-4 text-muted-foreground" />
         )}
       </div>
 
       <nav className="mt-3 flex flex-col gap-1 pr-3">
-        {NAV.map((item) => {
+        {WORKSPACES.map((item) => {
           const isActive = item.label === active;
           return (
             <button
               key={item.label}
               onClick={() => onSelect(item.label)}
               className={cn(
-                "flex h-12 items-center gap-3 rounded-r-lg px-3 text-sm transition-all duration-150",
+                "flex h-11 items-center gap-3 rounded-r-lg px-3 text-sm transition-all duration-150",
                 isActive
                   ? "pill-active font-medium"
                   : "text-muted-foreground hover:bg-white/[0.05] hover:text-foreground/80",
               )}
             >
-              <item.icon className="size-4" />
+              <item.icon className={cn("size-4", isActive && item.tone)} />
               {item.label}
             </button>
           );
@@ -363,17 +369,22 @@ function Sidebar({
       </nav>
 
       <div className="mt-auto p-3">
-        <div className="diamond-panel flex items-center gap-3 rounded-xl p-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500/30 to-fuchsia-500/30 text-indigo-300">
-            <Target className="size-4" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-tight text-foreground">
-              Activate Super
-            </p>
-            <p className="truncate text-[11px] text-muted-foreground/70">
-              Unlock all features
-            </p>
+        <div className="diamond-panel rounded-xl p-3">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
+            Connected
+          </p>
+          <div className="mt-2 flex flex-col gap-1.5 text-xs text-foreground/80">
+            {[
+              { label: "Gmail", tone: "bg-amber-300" },
+              { label: "Google Calendar", tone: "bg-sky-300" },
+              { label: "Google Drive", tone: "bg-emerald-300" },
+              { label: "Live web", tone: "bg-fuchsia-300" },
+            ].map((s) => (
+              <span key={s.label} className="flex items-center gap-2">
+                <span className={cn("size-1.5 rounded-full", s.tone)} />
+                {s.label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
