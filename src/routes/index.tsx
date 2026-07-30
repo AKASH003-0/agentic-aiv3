@@ -116,6 +116,17 @@ function Dashboard() {
   const [input, setInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { session } = useSession();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const signedIn = Boolean(session);
+
+  const signOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    void navigate({ to: "/auth", replace: true });
+  };
 
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
   const { messages, sendMessage, status, setMessages } = useChat({ transport });
@@ -155,6 +166,7 @@ function Dashboard() {
       <Sidebar
         active={active}
         onSelect={setActive}
+        signedIn={signedIn}
         className="enter-left hidden w-[220px] shrink-0 md:flex"
       />
 
@@ -172,6 +184,7 @@ function Dashboard() {
               setActive(l);
               setDrawerOpen(false);
             }}
+            signedIn={signedIn}
             onClose={() => setDrawerOpen(false)}
             className="enter-left absolute left-0 top-0 flex h-full w-[260px]"
           />
@@ -207,6 +220,21 @@ function Dashboard() {
               >
                 <Trash2 className="size-3.5" /> Clear
               </button>
+            )}
+            {signedIn ? (
+              <button
+                onClick={signOut}
+                className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-white/5 hover:text-foreground"
+              >
+                <LogOut className="size-3.5" /> Sign out
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                className="rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition hover:brightness-110"
+              >
+                Sign in
+              </Link>
             )}
           </div>
         </header>
@@ -320,11 +348,13 @@ function Sidebar({
   active,
   onSelect,
   onClose,
+  signedIn,
   className,
 }: {
   active: string;
   onSelect: (label: string) => void;
   onClose?: () => void;
+  signedIn: boolean;
   className?: string;
 }) {
   return (
@@ -374,24 +404,7 @@ function Sidebar({
       </nav>
 
       <div className="mt-auto p-3">
-        <div className="diamond-panel rounded-xl p-3">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
-            Connected
-          </p>
-          <div className="mt-2 flex flex-col gap-1.5 text-xs text-foreground/80">
-            {[
-              { label: "Gmail", tone: "bg-amber-300" },
-              { label: "Google Calendar", tone: "bg-sky-300" },
-              { label: "Google Drive", tone: "bg-emerald-300" },
-              { label: "Live web", tone: "bg-fuchsia-300" },
-            ].map((s) => (
-              <span key={s.label} className="flex items-center gap-2">
-                <span className={cn("size-1.5 rounded-full", s.tone)} />
-                {s.label}
-              </span>
-            ))}
-          </div>
-        </div>
+        <ConnectionsPanel signedIn={signedIn} />
       </div>
     </aside>
   );
