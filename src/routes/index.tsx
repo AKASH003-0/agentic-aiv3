@@ -1,11 +1,13 @@
 import { useChat } from "@ai-sdk/react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { DefaultChatTransport } from "ai";
 import {
   ArrowUp,
   Calendar,
   Globe,
   HardDrive,
+  LogOut,
   Mail,
   Menu,
   Sparkles,
@@ -15,6 +17,9 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { AgentOrb } from "@/components/nexa/agent-orb";
+import { ConnectionsPanel } from "@/components/nexa/connections-panel";
+import { useSession } from "@/hooks/use-session";
+import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
