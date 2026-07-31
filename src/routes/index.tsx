@@ -343,8 +343,8 @@ function Dashboard() {
           </div>
 
           <div className="mx-auto mt-3 flex w-full max-w-[680px] items-center justify-between px-1 text-[11px] text-muted-foreground/50">
-            <span>© 2026 Agentic AI. All rights reserved.</span>
-            <span>Live tools · no hallucinations</span>
+            <span>{"\n"}</span>
+            <span>{"\n"}</span>
           </div>
         </div>
       </main>
