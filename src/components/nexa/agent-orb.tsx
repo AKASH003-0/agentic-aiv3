@@ -1,59 +1,72 @@
 /**
- * Signature element: a calm ringed planet drifting in space.
- * Pure CSS (no WebGL) so it renders identically in SSR + all browsers.
+ * Signature element: a lively, rotating "black diamond" metallic orb.
+ * Pure CSS 3D (no WebGL) so it renders identically in SSR + all browsers.
  */
-export function AgentOrb({ size = 108 }: { size?: number }) {
+export function AgentOrb({ size = 104 }: { size?: number }) {
   return (
     <div className="relative flex items-center justify-center">
-      {/* soft nebula halo — deliberately low glow */}
+      {/* dotted radial field */}
+      <div
+        className="dot-field pointer-events-none absolute rounded-full"
+        style={{ width: size * 3.1, height: size * 3.1 }}
+        aria-hidden
+      />
+      {/* indigo glow */}
       <div
         className="orb-pulse pointer-events-none absolute rounded-full blur-3xl"
         style={{
-          width: size * 2.2,
-          height: size * 2.2,
-          background: "radial-gradient(circle, oklch(0.55 0.13 268 / 22%), transparent 68%)",
-        }}
-        aria-hidden
-      />
-
-      {/* orbit ring */}
-      <div
-        className="orbit-slow pointer-events-none absolute rounded-full"
-        style={{
-          width: size * 1.85,
-          height: size * 0.62,
-          border: "1px solid oklch(0.8 0.05 260 / 18%)",
-          transform: "rotate(-18deg)",
+          width: size * 1.9,
+          height: size * 1.9,
+          background:
+            "radial-gradient(circle, oklch(0.58 0.21 279 / 45%), transparent 65%)",
         }}
         aria-hidden
       />
 
       <div className="orb-float relative" style={{ width: size, height: size }}>
-        {/* planet body */}
+        {/* sphere body */}
         <div
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "radial-gradient(circle at 32% 28%, oklch(0.72 0.09 262) 0%, oklch(0.44 0.09 268) 30%, oklch(0.22 0.06 270) 66%, oklch(0.11 0.03 270) 100%)",
+              "radial-gradient(circle at 34% 30%, oklch(0.92 0.01 285) 0%, oklch(0.6 0.01 285) 18%, oklch(0.3 0.012 285) 46%, oklch(0.12 0.01 285) 78%, oklch(0.06 0.008 285) 100%)",
             boxShadow:
-              "inset -12px -14px 30px oklch(0 0 0 / 70%), inset 5px 5px 14px oklch(1 0 0 / 12%), 0 22px 50px -22px oklch(0 0 0 / 80%)",
+              "inset -10px -12px 26px oklch(0 0 0 / 85%), inset 6px 6px 16px oklch(1 0 0 / 18%), 0 24px 50px -18px oklch(0 0 0 / 90%), 0 0 40px oklch(0.58 0.21 279 / 30%)",
           }}
         />
-        {/* terminator + atmosphere rim */}
+        {/* rotating facet sweep */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-full"
-          style={{ boxShadow: "inset 0 0 0 1px oklch(0.85 0.06 250 / 16%)" }}
-        />
-        {/* slow surface drift */}
-        <div className="orb-spin absolute inset-0 overflow-hidden rounded-full opacity-30 blur-[5px]">
+          className="orb-spin absolute inset-0 overflow-hidden rounded-full opacity-45 blur-[6px]"
+          style={{ mixBlendMode: "screen" }}
+        >
           <div
             className="absolute inset-0 rounded-full"
             style={{
               background:
-                "conic-gradient(from 0deg, transparent 0deg, oklch(0.85 0.05 250 / 22%) 60deg, transparent 140deg, oklch(0.7 0.09 280 / 20%) 230deg, transparent 320deg)",
+                "conic-gradient(from 0deg, transparent 0deg, oklch(0.85 0.06 279 / 32%) 40deg, transparent 110deg, oklch(0.7 0.15 279 / 26%) 190deg, transparent 250deg, oklch(0.95 0.02 285 / 30%) 320deg, transparent 360deg)",
             }}
           />
         </div>
+
+        {/* specular highlight */}
+        <div
+          className="pointer-events-none absolute rounded-full blur-[2px]"
+          style={{
+            left: "24%",
+            top: "18%",
+            width: "26%",
+            height: "20%",
+            background:
+              "radial-gradient(circle, oklch(1 0 0 / 90%), transparent 70%)",
+          }}
+        />
+        {/* rim light */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-full"
+          style={{
+            boxShadow: "inset 0 0 0 1px oklch(1 0 0 / 14%)",
+          }}
+        />
       </div>
     </div>
   );
