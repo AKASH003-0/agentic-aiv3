@@ -1,11 +1,8 @@
-import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { createFileRoute } from "@tanstack/react-router";
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { convertToModelMessages, stepCountIs, streamText, type UIMessage } from "ai";
 
-const SYSTEM_PROMPT = `You are Nexa, a precise AI assistant.
-Be concise, structured and useful. Never invent facts, data, emails, calendar
-events or documents. If you do not have access to something, say so plainly and
-suggest what the user can do next.`;
+import { agentTools } from "@/lib/agent-tools.server";
+import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 
 export const Route = createFileRoute("/api/chat")({
   server: {
@@ -19,14 +16,30 @@ export const Route = createFileRoute("/api/chat")({
         const key = process.env.LOVABLE_API_KEY;
         if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
 
-        const gateway = createLovableAiGatewayProvider(key);
+        const system = `You are Agentic AI, a personal operations agent with live access to the
+owner's Gmail, Google Calendar, Google Drive and the live web.
+
+Rules:
+- Use your tools whenever the answer depends on real data. Never guess or invent
+  emails, events, files, links, dates or facts.
+- Prefer acting over asking: pick sensible defaults, then report what you did.
+- Before sending an email or creating a calendar event, show the exact content
+  in your reply so the owner sees what was done.
+- Answer in tight markdown: short headings, bullets, bold key facts. No filler.
+- Current UTC time is ${new Date().toISOString()}.`;
+
         const result = streamText({
-          model: gateway("google/gemini-3.6-flash"),
-          system: SYSTEM_PROMPT,
+          model: createLovableAiGatewayProvider(key)("google/gemini-3.6-flash"),
+          system,
+          tools: agentTools,
+          stopWhen: stepCountIs(50),
           messages: await convertToModelMessages(messages),
         });
 
-        return result.toUIMessageStreamResponse({ originalMessages: messages });
+        return result.toUIMessageStreamResponse({
+          originalMessages: messages,
+          onError: (error) => (error instanceof Error ? error.message : "Something went wrong"),
+        });
       },
     },
   },
