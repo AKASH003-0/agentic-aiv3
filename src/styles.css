@@ -45,41 +45,41 @@
 :root {
   --radius: 0.75rem;
 
-  /* Deep-space surfaces */
-  --background: oklch(0.13 0.028 268);
-  --foreground: oklch(0.92 0.012 262);
-  --surface: oklch(0.175 0.03 268);
-  --elevated: oklch(0.21 0.032 268);
+  /* Black diamond surfaces */
+  --background: oklch(0.11 0.008 285);
+  --foreground: oklch(0.9 0.008 285);
+  --surface: oklch(0.155 0.01 285);
+  --elevated: oklch(0.19 0.012 285);
 
-  --card: oklch(0.175 0.03 268);
-  --card-foreground: oklch(0.92 0.012 262);
-  --popover: oklch(0.175 0.03 268);
-  --popover-foreground: oklch(0.92 0.012 262);
+  --card: oklch(0.155 0.01 285);
+  --card-foreground: oklch(0.9 0.008 285);
+  --popover: oklch(0.155 0.01 285);
+  --popover-foreground: oklch(0.9 0.008 285);
 
-  /* Muted starlight blue accent (low glow) */
-  --primary: oklch(0.56 0.13 264);
+  /* Indigo signature accent */
+  --primary: oklch(0.58 0.21 279);
   --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.24 0.03 268);
-  --secondary-foreground: oklch(0.92 0.012 262);
-  --muted: oklch(0.24 0.03 268);
-  --muted-foreground: oklch(0.65 0.024 262);
-  --accent: oklch(0.68 0.09 235);
-  --accent-foreground: oklch(0.12 0.03 268);
-  --destructive: oklch(0.6 0.19 25);
+  --secondary: oklch(0.22 0.012 285);
+  --secondary-foreground: oklch(0.9 0.008 285);
+  --muted: oklch(0.22 0.012 285);
+  --muted-foreground: oklch(0.6 0.015 285);
+  --accent: oklch(0.66 0.18 279);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.28 0.03 268);
-  --input: oklch(0.28 0.03 268);
-  --ring: oklch(0.56 0.13 264);
+  --border: oklch(0.26 0.012 285);
+  --input: oklch(0.26 0.012 285);
+  --ring: oklch(0.58 0.21 279);
 
-  --sidebar: oklch(0.15 0.03 270);
-  --sidebar-foreground: oklch(0.9 0.014 262);
-  --sidebar-primary: oklch(0.56 0.13 264);
+  --sidebar: oklch(0.13 0.009 285);
+  --sidebar-foreground: oklch(0.9 0.008 285);
+  --sidebar-primary: oklch(0.58 0.21 279);
   --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.22 0.032 268);
-  --sidebar-accent-foreground: oklch(0.95 0.012 262);
-  --sidebar-border: oklch(0.24 0.03 268);
-  --sidebar-ring: oklch(0.56 0.13 264);
+  --sidebar-accent: oklch(0.2 0.012 285);
+  --sidebar-accent-foreground: oklch(0.95 0.008 285);
+  --sidebar-border: oklch(0.22 0.01 285);
+  --sidebar-ring: oklch(0.58 0.21 279);
 }
 
 @layer base {
@@ -123,7 +123,7 @@
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, white 9%, transparent),
     0 0 0 1px color-mix(in oklab, white 5%, transparent),
-    0 18px 44px -30px oklch(0 0 0 / 80%);
+    0 20px 60px -28px oklch(0.58 0.21 279 / 70%);
   transition: box-shadow 250ms ease, border-color 200ms ease;
 
   &:focus-within {
@@ -274,7 +274,7 @@
     background: linear-gradient(
       100deg,
       transparent 20%,
-      color-mix(in oklab, white 8%, transparent) 50%,
+      color-mix(in oklab, oklch(0.58 0.21 279) 22%, transparent) 50%,
       transparent 80%
     );
     background-size: 220% 100%;
@@ -354,7 +354,7 @@
   margin-top: 0.2rem;
 }
 .md-body a {
-  color: oklch(0.78 0.09 240);
+  color: oklch(0.7 0.16 279);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -389,82 +389,4 @@
 .md-body strong {
   color: oklch(0.96 0.005 285);
   font-weight: 600;
-}
-
-
-/* ---------- Space field ---------- */
-
-@utility starfield {
-  background-image:
-    radial-gradient(1px 1px at 12% 22%, oklch(1 0 0 / 55%), transparent 60%),
-    radial-gradient(1px 1px at 78% 14%, oklch(1 0 0 / 40%), transparent 60%),
-    radial-gradient(1px 1px at 34% 68%, oklch(1 0 0 / 35%), transparent 60%),
-    radial-gradient(1.4px 1.4px at 63% 47%, oklch(1 0 0 / 45%), transparent 60%),
-    radial-gradient(1px 1px at 88% 76%, oklch(1 0 0 / 30%), transparent 60%),
-    radial-gradient(1px 1px at 21% 88%, oklch(1 0 0 / 30%), transparent 60%),
-    radial-gradient(1.2px 1.2px at 52% 8%, oklch(1 0 0 / 35%), transparent 60%);
-  background-size: 620px 620px;
-  animation: starDrift 22s ease-in-out infinite alternate;
-}
-
-@keyframes starDrift {
-  from {
-    opacity: 0.5;
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    opacity: 0.9;
-    transform: translate3d(-14px, -10px, 0);
-  }
-}
-
-@utility orbit-slow {
-  animation: orbitTilt 16s ease-in-out infinite alternate;
-}
-
-@keyframes orbitTilt {
-  from {
-    transform: rotate(-22deg) scaleX(1);
-  }
-  to {
-    transform: rotate(-12deg) scaleX(1.05);
-  }
-}
-
-/* minimal tool trace line */
-@utility trace-run {
-  background-image: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklab, var(--primary) 75%, white 20%),
-    transparent
-  );
-  background-size: 45% 100%;
-  background-repeat: no-repeat;
-  animation: traceRun 1.25s ease-in-out infinite;
-}
-
-@keyframes traceRun {
-  from {
-    background-position: -45% 0;
-  }
-  to {
-    background-position: 145% 0;
-  }
-}
-
-@utility dot-breathe {
-  animation: dotBreathe 1.4s ease-in-out infinite;
-}
-
-@keyframes dotBreathe {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
