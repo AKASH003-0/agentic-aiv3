@@ -8,7 +8,7 @@ import {
   HardDrive,
   Mail,
   Menu,
-  Sparkles,
+  Orbit,
   Square,
   Trash2,
   X,
@@ -53,7 +53,7 @@ type Workspace = { label: string; icon: typeof Mail; tone: string; prompts: stri
 const WORKSPACES: Workspace[] = [
   {
     label: "Intelligence",
-    icon: Sparkles,
+    icon: Orbit,
     tone: "text-indigo-300",
     prompts: [
       "Summarize my unread emails",
@@ -197,7 +197,7 @@ function Dashboard() {
               <Menu className="size-4" />
             </button>
             <div className="diamond-panel flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-foreground/90">
-              <Sparkles className="size-3.5 text-indigo-300" />
+              <Orbit className="size-3.5 text-indigo-300" />
               <span className="font-medium tracking-tight">Agentic AI</span>
             </div>
           </div>
@@ -289,7 +289,7 @@ function Dashboard() {
         <div className="enter-up shrink-0 px-4 pb-4" style={{ animationDelay: "240ms" }}>
           <div className="diamond-panel prompt-glow mx-auto w-full max-w-[680px] rounded-3xl p-4">
             <div className="flex items-start gap-2">
-              <Sparkles className="mt-1.5 size-4 shrink-0 text-indigo-400" />
+              <Orbit className="mt-1.5 size-4 shrink-0 text-indigo-400" />
               <textarea
                 ref={textareaRef}
                 rows={2}
@@ -373,7 +373,7 @@ function Sidebar({
       <div className="flex h-14 items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-lg shadow-indigo-500/30">
-            <Sparkles className="size-3.5 text-white" />
+            <Orbit className="size-3.5 text-white" />
           </span>
           <span className="text-base font-semibold tracking-tight">Agentic AI</span>
         </div>
